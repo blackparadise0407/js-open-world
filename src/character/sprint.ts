@@ -15,6 +15,4 @@ export class SprintState extends State {
   public onReady(): void {
     this.character.playAnimation("sprint");
   }
-
-  public update(deltaTime: number): void {}
 }

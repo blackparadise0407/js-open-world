@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { FBXLoader } from "three/examples/jsm/Addons.js";
 
-import type { InputMap } from "../models/input-map";
 import { Node } from "../node";
 
 export class Character extends Node {
@@ -52,10 +51,6 @@ export class Character extends Node {
       this.currentAnimation = nextAnimation;
     }
   }
-
-  input(input: InputMap): void {}
-  onReady(): void {}
-  physicUpdate(deltaTime: number): void {}
 
   private async loadAnimations(names: string[]): Promise<void[]> {
     return Promise.all(names.map((name) => this.loadAnimation(name)));

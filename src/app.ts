@@ -50,6 +50,9 @@ export class App {
     });
     this.setupEnvironment();
     this.setupLights();
+    if (import.meta.env.DEV) {
+      this.setupHelpers();
+    }
     window.addEventListener("resize", this.onWindowResize.bind(this), false);
 
     this.init();
@@ -68,9 +71,6 @@ export class App {
         this.thirdPersonCamera = new ThirdPersonCamera(this.camera, model);
       }
     });
-
-    const axesHelper = new THREE.AxesHelper(100);
-    this.scene.add(axesHelper);
   }
 
   async init() {}
@@ -162,5 +162,10 @@ export class App {
 
     const hemiLight = new THREE.HemisphereLight(0xffffbb, 0x080820, 1);
     this.scene.add(hemiLight);
+  }
+
+  private setupHelpers(): void {
+    const axesHelper = new THREE.AxesHelper(100);
+    this.scene.add(axesHelper);
   }
 }

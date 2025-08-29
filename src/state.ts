@@ -1,4 +1,5 @@
 import type { Setter } from "solid-js";
+
 import type { Character } from "./character/character";
 import type { InputMap } from "./models/input-map";
 import type { Node } from "./node";
@@ -25,11 +26,11 @@ export class State implements Node {
 
   public onReady(): void {}
 
-  public update(deltaTime: number): void {}
+  public update(_: number): void {}
 
-  public physicUpdate(deltaTime: number): void {}
+  public physicUpdate(_: number): void {}
 
-  public input(input: InputMap): void {}
+  public input(_: InputMap): void {}
 
   public exit(): void {}
 

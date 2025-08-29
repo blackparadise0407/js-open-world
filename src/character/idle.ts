@@ -18,7 +18,7 @@ export class IdleState extends State {
     this.character.playAnimation("idle");
   }
 
-  public update(deltaTime: number): void {
+  public update(_: number): void {
     if (
       UserInput.isInputPressed("up") ||
       UserInput.isInputPressed("down") ||
